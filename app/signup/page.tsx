@@ -6,12 +6,13 @@ import { useRouter } from 'next/router';
 import axios from 'axios';
 
 function SignUpPage() {
+   const router = useRouter();
     const [user,setUser] = useState({
         email:"",
         password:"",
         username:"",
     })
-
+    const [buttonDisabled,setButtonDisabled] = useState(false);
     function onSignUp(){
 
     }
