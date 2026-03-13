@@ -2,17 +2,18 @@ import mongoose from "mongoose";
 
 export default async function connect(){
     try {
-        await mongoose.connect(process.env.MONGO_URI!) // ! says to ts that i will take care of this var , you dont bother
-        const connection = mongoose.connection;
+        if (!process.env.MONGO_URI) {
+            throw new Error("MONGO_URI is missing");
+        }
 
-        connection.on("connected",()=>{
-            console.log("MongoDb Connected")
-        })
-        connection.on("error",(err)=>{
-            console.log("could not connect to db-1:",err);
-            process.exit();
-        })
+        if (mongoose.connection.readyState >= 1) {
+            console.log("MongoDb already connected");
+            return;
+        }
+
+        await mongoose.connect(process.env.MONGO_URI); // ! says to ts that i will take care of this var , you dont bother
+        console.log("MongoDb Connected");
     } catch (err) {
-        console.log("could not connect to db-2:",err);
+        console.log("could not connect to db:",err);
     }
 }
